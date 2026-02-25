@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biodata Saya</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background: linear-gradient(120deg,#00c6ff,#0072ff);
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:30px;
+    background: rgba(0,0,0,0.3);
+    animation: turun 1s ease;
+}
+
+header h1{
+    font-size:42px;
+    background: linear-gradient(to right,#ffdd00,#ff6a00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p{
+    opacity:0.8;
+}
+
+/* FOTO KOTAK */
+.foto{
+    text-align:center;
+    margin:30px 0;
+}
+
+.foto img{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px; /* kotak agak rounded */
+    border:5px solid white;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+    transition:0.4s;
+}
+
+.foto img:hover{
+    transform:scale(1.05);
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    width:320px;
+    background:white;
+    color:black;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    transition:0.4s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    background:linear-gradient(135deg,#ffecd2,#fcb69f);
+}
+
+/* JUDUL CARD */
+.card h2{
+    text-align:center;
+    margin-bottom:15px;
+    color:#0072ff;
+}
+
+/* BIODATA STYLE */
+.biodata-item{
+    margin-bottom:8px;
+    padding:6px;
+    border-left:4px solid #0072ff;
+    background:#f2f2f2;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+.biodata-item:hover{
+    background:#dfe9ff;
+    transform:translateX(5px);
+}
+
+/* FORM */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+input, textarea{
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    background:#f1f1f1;
+}
+
+button{
+    padding:10px;
+    border:none;
+    border-radius:25px;
+    background:#0072ff;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:black;
+}
+
+/* SOSMED */
+.sosmed{
+    text-align:center;
+    margin:30px;
+}
+
+.sosmed a{
+    text-decoration:none;
+    padding:12px 25px;
+    background:linear-gradient(to right,#ff416c,#ff4b2b);
+    border-radius:30px;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.sosmed a:hover{
+    background:black;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.3);
+}
+
+/* ANIMASI */
+@keyframes turun{
+    from{transform:translateY(-100px);opacity:0;}
+    to{transform:translateY(0);opacity:1;}
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BIODATA WARDHANI</h1>
+    <p>Website Profil Interaktif & Modern</p>
+</header>
+
+<div class="foto">
+    <img src="profil.jpeg" alt="Foto Saya">
+</div>
+
+<div class="container">
+
+    <div class="card" onclick="alert('Ini adalah biodata lengkap saya!')">
+        <h2>✨ Data Diri</h2>
+
+        <div class="biodata-item"><b>👩 Nama:</b> Wardhani Setyaningsih</div>
+        <div class="biodata-item"><b>📍 Tempat Lahir:</b> Kendal</div>
+        <div class="biodata-item"><b>🎂 Tanggal Lahir:</b> 22 Maret 2009</div>
+        <div class="biodata-item"><b>🏠 Alamat:</b> Kendal, Jawa Tengah</div>
+        <div class="biodata-item"><b>💻 Hobi:</b> Olahraga Dan Menonton Film</div>
+        <div class="biodata-item"><b>🚀 Cita-cita:</b> Engineering</div>
+
+    </div>
+
+    <div class="card" onclick="alert('Terima kasih sudah membaca profil saya!')">
+        <h2>🌟 Tentang Saya</h2>
+        <p>Saya adalah siswi SMK jurusan Rekayasa Perangkat Lunak (RPL) kelas 11 yang memiliki minat besar dalam bidang teknologi dan pemrograman. Saat ini saya sedang mempelajari pembuatan website, aplikasi sederhana, dan dasar-dasar pengelolaan database. Saya merupakan pribadi yang disiplin, bertanggung jawab, serta memiliki semangat belajar yang tinggi. Saya bercita-cita untuk melanjutkan pendidikan di bidang teknologi informasi dan terus mengembangkan kemampuan agar dapat meraih masa depan yang lebih baik.
+</p>
+    </div>
+
+    <div class="card">
+        <h2>📩 Form Kontak</h2>
+        <form onsubmit="kirim(); return false;">
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="email" placeholder="Email" required>
+            <textarea rows="3" placeholder="Pesan..." required></textarea>
+            <button type="submit">Kirim Pesan</button>
+        </form>
+    </div>
+
+</div>
+
+<div class="sosmed">
+    <a href="https://www.instagram.com/wrdniiyyy?igsh=a3V1YnE1bnNmcnht/" target="_blank">📷 Instagram Saya</a>
+</div>
+
+<footer>
+    © 2026 | Dibuat Dengan HTML, CSS & JavaScript
+</footer>
+
+<script>
+function kirim(){
+    alert("Pesan berhasil dikirim!");
+}
+</script>
+
+</body>
+</html>
